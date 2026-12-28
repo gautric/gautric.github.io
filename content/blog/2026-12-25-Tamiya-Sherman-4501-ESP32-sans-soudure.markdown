@@ -106,6 +106,13 @@ Test d'intégration, caisse ouverte : les commandes sont envoyées depuis la pag
   <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-integration.mp4">Voir la vidéo</a>
 </video>
 
+Test d'assemblage final, avant la finition : la page de diagnostic exécute à 70 % de la vitesse un scénario en six étapes, chenilles soulevées. Il couvre tous les modes de déplacement : moteur gauche, moteur droit, avant, rotation à gauche, rotation à droite et arrière.
+
+<video controls muted playsinline preload="metadata" width="100%" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-assemblage-final.jpg">
+  <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-assemblage-final.mp4" type="video/mp4">
+  <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-assemblage-final.mp4">Voir la vidéo</a>
+</video>
+
 Le Sherman entièrement assemblé :
 
 <video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.jpg">
