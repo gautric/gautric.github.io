@@ -76,6 +76,13 @@ Démonstration, le 24 décembre 2026 :
   <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-roule.mp4">Voir la vidéo</a>
 </video>
 
+Le Sherman entièrement assemblé, fin décembre 2026 :
+
+<video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.jpg">
+  <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.mp4" type="video/mp4">
+  <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.mp4">Voir la vidéo</a>
+</video>
+
 Le firmware passe ses **109** tests sur le FeatherS2 Neo, sans échec (104 sur l'ESP32-C6-Zero avant qu'il ne grille). Reste à mesurer le courant consommé par les moteurs.
 
 Le code, les schémas et la documentation sont sur [github.com/gautric/tamiya-sherman-4501-esp32](https://github.com/gautric/tamiya-sherman-4501-esp32).
