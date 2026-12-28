@@ -34,13 +34,28 @@ L'unité d'origine est débranchée et rangée intacte. Un ESP32 et deux ponts e
 | Interrupteur 10 A, fusible 5 A | Coupure et protection |
 | Pack 2S 7,4 V | Énergie des moteurs, plafonnée à 5,9 V en moyenne |
 
+Les modules avant câblage :
+
+<table style="display:table;table-layout:fixed;width:100%">
+  <tr>
+    <td><img src="/img/2026-12-25-tamiya-sherman-esp32/esp32-c6-zero.jpg" alt="Carte ESP32-C6-Zero vue de dessus" style="width:100%"></td>
+    <td><img src="/img/2026-12-25-tamiya-sherman-esp32/module-mp1584.jpg" alt="Module abaisseur de tension MP1584 sur une mini platine d'essai" style="width:100%"></td>
+    <td><img src="/img/2026-12-25-tamiya-sherman-esp32/pont-en-h-tb6612.jpg" alt="Module pont en H TB6612FNG" style="width:100%"></td>
+  </tr>
+  <tr>
+    <td style="text-align:center;vertical-align:top"><strong>ESP32-C6-Zero</strong>, première carte du projet : connecteur USB-C, boutons RST et BOOT, LED RGB</td>
+    <td style="text-align:center;vertical-align:top"><strong>MP1584</strong>, convertisseur abaisseur de tension : sortie réglée à 5 V par potentiomètre</td>
+    <td style="text-align:center;vertical-align:top"><strong>TB6612FNG</strong>, double pont en H : chaque module pilote deux moteurs à courant continu</td>
+  </tr>
+</table>
+
 ![Schéma de câblage avec l'ESP32-C6-Zero](/img/2026-12-25-tamiya-sherman-esp32/c1-cablage.jpg)
 
 ---
 
 ## Le logiciel
 
-Le firmware est en **MicroPython 1.29.0** (build du 24 août 2026). Il est identique pour l'ESP32-C6-Zero et le FeatherS2 Neo : au démarrage, `board.py` reconnaît la carte et charge son brochage. Les planches de câblage sont générées en Python à partir de ces mêmes profils.
+Le firmware est en **MicroPython 1.29.0**. Il est identique pour l'ESP32-C6-Zero et le FeatherS2 Neo : au démarrage, `board.py` reconnaît la carte et charge son brochage. Les planches de câblage sont générées en Python à partir de ces mêmes profils.
 
 La vitesse est réglée par un PWM à 20 kHz sur chaque pont. `avant` et `arrière` montent en **2 s** pour ménager les réducteurs, et l'arrêt est immédiat.
 
@@ -69,14 +84,29 @@ Le réseau est ouvert par défaut : toute personne à portée peut piloter le ch
 
 L'électronique fonctionne. Les premiers essais ont fait apparaître quelques erreurs de câblage, corrigées rapidement. Nous y avons quand même grillé l'ESP32-C6-Zero. Le char roule donc avec le FeatherS2 Neo : le firmware étant le même pour les deux cartes, rien n'a changé côté logiciel.
 
-Démonstration, le 24 décembre 2026 :
+Le montage est d'abord réalisé hors du char, sur quatre mini platines d'essai recevant l'ESP32-C6-Zero, les deux ponts en H et le MP1584. Le journal de démarrage du firmware s'affiche sur l'ordinateur relié en USB.
+
+![Quatre mini platines d'essai câblées avec des fils Dupont, reliées à un ordinateur portable](/img/2026-12-25-tamiya-sherman-esp32/platine-essai.jpg)
+
+Démonstration :
 
 <video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-roule.jpg">
   <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-roule.mp4" type="video/mp4">
   <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-roule.mp4">Voir la vidéo</a>
 </video>
 
-Le Sherman entièrement assemblé, fin décembre 2026 :
+Les platines sont ensuite installées sur le châssis, caisse supérieure retirée, près du pack de batteries et des deux moteurs RS-360G. À ce stade, le câble USB reste branché pour pouvoir corriger le code.
+
+![Châssis du Sherman ouvert, avec les platines d'essai, les moteurs et les chenilles, devant un ordinateur portable](/img/2026-12-25-tamiya-sherman-esp32/chassis-ouvert.jpg)
+
+Test d'intégration, caisse ouverte : les commandes sont envoyées depuis la page web affichée sur l'ordinateur et appliquées aux moteurs. Le test vérifie la chaîne complète, de l'interface à la transmission, avant la fermeture du char.
+
+<video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-integration.jpg">
+  <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-integration.mp4" type="video/mp4">
+  <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-test-integration.mp4">Voir la vidéo</a>
+</video>
+
+Le Sherman entièrement assemblé :
 
 <video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.jpg">
   <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.mp4" type="video/mp4">
@@ -142,7 +172,7 @@ make stop                 # arrêt d'urgence du char, par Wi-Fi
 ## Et ensuite ?
 
 - **Un circuit imprimé (PCB)**, peut-être, pour remplacer la platine d'essai et les fils Dupont et simplifier le câblage. Il faudra le faire fabriquer, ce qui a un coût.
-- **Un nouveau modèle d'ESP32**, pour remplacer le FeatherS2 Neo, grillé à son tour le 25 décembre. Il suffira de lui ajouter un profil de brochage, comme pour les deux premières cartes.
+- **Un nouveau modèle d'ESP32**, pour remplacer le FeatherS2 Neo, grillé à son tour. Il suffira de lui ajouter un profil de brochage, comme pour les deux premières cartes.
 - **Une mise à jour par Wi-Fi (OTA, *over the air*)**, pour envoyer un nouveau programme, voire un nouveau MicroPython, sans ouvrir le char ni brancher de câble USB.
 
 ---
