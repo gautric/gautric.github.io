@@ -70,11 +70,23 @@ make test       # tests exécutés sur la carte
 
 ## Piloter
 
-Le char crée le réseau Wi-Fi **Sherman-4501** et sert sa page sur `http://192.168.4.1/` : avant, arrière, virages, rotation sur place, tourelle, vitesse et journal. Les boutons fonctionnent en appui maintenu. Si le téléphone n'envoie plus rien pendant **800 ms**, les moteurs s'arrêtent.
+Le char crée le réseau Wi-Fi **Sherman-4501** et propose deux modes de pilotage, reliés par un lien d'une page à l'autre :
 
-La page pendant un appui sur Avant, à 70 % :
+- **Boutons**, sur `http://192.168.4.1/` : avant, arrière, virages, rotation sur place, tourelle, vitesse et journal, en appui maintenu.
+- **Joystick**, sur `http://192.168.4.1/index2.html` : un point rouge à glisser dans une rose des vents. Le nord fait avancer, l'est et l'ouest font tourner le char sur place, et la distance au centre donne la vitesse. Relâcher arrête le char.
 
-<img src="/img/2026-12-25-tamiya-sherman-esp32/page-web.png" width="360" alt="Page web de pilotage du Sherman 4501">
+Dans les deux cas, si le téléphone n'envoie plus rien pendant **800 ms**, les moteurs s'arrêtent.
+
+<table style="display:table;table-layout:fixed;width:100%">
+  <tr>
+    <td style="vertical-align:top"><img src="/img/2026-12-25-tamiya-sherman-esp32/page-web.png" alt="Page de pilotage à boutons du Sherman 4501" style="width:100%"></td>
+    <td style="vertical-align:top"><img src="/img/2026-12-25-tamiya-sherman-esp32/joystock.png" alt="Page de pilotage au joystick du Sherman 4501" style="width:100%"></td>
+  </tr>
+  <tr>
+    <td style="text-align:center;vertical-align:top"><strong>Boutons</strong> : appui sur Avant, à 70 %</td>
+    <td style="text-align:center;vertical-align:top"><strong>Joystick</strong> : poussée à 75 %, virage à droite</td>
+  </tr>
+</table>
 
 Le réseau est ouvert par défaut : toute personne à portée peut piloter le char. Un mot de passe dans `config.py` le passe en WPA2.
 
@@ -118,6 +130,13 @@ Le Sherman entièrement assemblé :
 <video controls muted playsinline preload="metadata" width="360" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.jpg">
   <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.mp4" type="video/mp4">
   <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-assemble.mp4">Voir la vidéo</a>
+</video>
+
+Après la finition, essai de roulage en intérieur avec le char complet : déplacements et virages sur le carrelage.
+
+<video controls  playsinline preload="metadata" width="100%" poster="/img/2026-12-25-tamiya-sherman-esp32/sherman-essai-final.jpg">
+  <source src="/img/2026-12-25-tamiya-sherman-esp32/sherman-essai-final.mp4" type="video/mp4">
+  <a href="/img/2026-12-25-tamiya-sherman-esp32/sherman-essai-final.mp4">Voir la vidéo</a>
 </video>
 
 Le firmware passe ses **109** tests sur le FeatherS2 Neo, sans échec (104 sur l'ESP32-C6-Zero avant qu'il ne grille). Reste à mesurer le courant consommé par les moteurs.
@@ -202,3 +221,4 @@ La règle que tout électricien ou électronicien garde en tête pendant un mont
 | **MicroPython 1.29.0** | Firmware : moteurs, serveur web, LED |
 | **schemdraw** | Planches de câblage générées |
 | **Claude** | Assistant pour la conception et le code |
+
